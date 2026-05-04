@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Altin & Arbenita — një histori romantike" />
+  <title>Altin ❤️ Arbenita</title>
+  <!-- Google Fonts: elegant serif + clean sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating hearts (decorative) -->
+  <div class="floating-hearts" aria-hidden="true" id="floatingHearts"></div>
+
+  <!-- Cursor glow follower -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Optional background music: vendos skedarin music.mp3 në të njëjtën dosje -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Music toggle (fixed) -->
+  <button type="button" class="music-toggle" id="musicToggle" aria-pressed="false" aria-label="Ndalo ose luaj muzikën">
+    <span class="music-icon music-off" aria-hidden="true">♪</span>
+    <span class="music-icon music-on" aria-hidden="true">♫</span>
+  </button>
+
+  <!-- ========== HERO (dy foto prapavije) ========== -->
+  <header class="hero" id="hero">
+    <!-- Fotot: zëvendëso skedarët images/s1.jpg … s4.jpg me fotot e tua -->
+    <div class="hero__bgs">
+      <div
+        class="hero__bg hero__bg--one"
+        style="background-image: url('images/s1.jpg');"
+        role="img"
+        aria-label="Foto prapavije 1"
+      ></div>
+      <div
+        class="hero__bg hero__bg--two"
+        style="background-image: url('images/s2.jpg');"
+        role="img"
+        aria-label="Foto prapavije 2"
+      ></div>
+    </div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <h1 class="hero__title fade-in">Altin <span class="heart-inline">❤️</span> Arbenita</h1>
+      <p class="hero__subtitle fade-in fade-in--delay">Një histori që sapo ka filluar...</p>
+      <button type="button" class="hero__cta btn-glow" id="scrollDownBtn">
+        Zbulo më shumë <span class="arrow">↓</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== STORY TIMELINE ========== -->
+    <section class="section timeline-section" id="historia">
+      <div class="container">
+        <h2 class="section__title reveal">Historia jonë</h2>
+        <p class="section__lead reveal">Momentet që na lidhin...</p>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true">✨</div>
+            <div class="timeline__card glass">
+              <time class="timeline__date" datetime="2025-05-02">02/05/2025</time>
+              <h3 class="timeline__heading">Kur filluam të flasim</h3>
+              <p class="timeline__text">Dita kur fjalët tona u lidhën për herë të parë — dhe gjithçka nisi të ndihej ndryshe.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true">💋</div>
+            <div class="timeline__card glass">
+              <time class="timeline__date" datetime="2026-05-05">05/05/2026</time>
+              <h3 class="timeline__heading">Puthja e parë në mbrëmje</h3>
+              <p class="timeline__text">Një mbrëmje që u ndez me një puthje — e qetë, e thellë, e jona.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true">🌙</div>
+            <div class="timeline__card glass">
+              <time class="timeline__date timeline__date--soon">Së shpejti</time>
+              <h3 class="timeline__heading">Nata e parë bashkë</h3>
+              <p class="timeline__text">Shpresoj që të vijë shpejt — sidomos kur të jetë hëna e plotë, që të na ndriçojë atë natë si në përrallë. 🌕</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true">∞</div>
+            <div class="timeline__card glass">
+              <time class="timeline__date">Përherë</time>
+              <h3 class="timeline__heading">Momenti që ndryshoi gjithçka</h3>
+              <p class="timeline__text">Kur kuptuam se nuk ishte thjesht rastësi, por fati që na shkroi bashkë.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== SPECIAL DATES ========== -->
+    <section class="section dates-section" id="data">
+      <div class="container">
+        <h2 class="section__title reveal">Data të veçanta</h2>
+        <div class="date-cards">
+          <article class="date-card glass reveal">
+            <h3 class="date-card__label">Data e sotme</h3>
+            <p class="date-card__value" id="todayDate">—</p>
+          </article>
+          <article class="date-card glass reveal">
+            <h3 class="date-card__label">Deri në përvjetorin tonë</h3>
+            <p class="date-card__value" id="countdownAnniversary">—</p>
+            <p class="date-card__hint">05/05/2027</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== INTERACTIVE FUN ========== -->
+    <section class="section fun-section" id="argëtim">
+      <div class="container">
+        <h2 class="section__title reveal">Surpriza të vogla</h2>
+        <div class="fun-grid">
+          <button type="button" class="fun-btn glass reveal" id="btnMosKliko">Mos kliko këtu...</button>
+          <button type="button" class="fun-btn glass reveal" id="btnSekreti">Sekreti ynë — step by step</button>
+          <div class="love-question glass reveal" id="loveQuestion">
+            <p class="love-question__text">A më do?</p>
+            <div class="love-question__btns">
+              <button type="button" class="btn-yes" id="btnPo">Po ❤️</button>
+              <button type="button" class="btn-no" id="btnJo">Jo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MINI GAME ========== -->
+    <section class="section game-section" id="loja">
+      <div class="container">
+        <h2 class="section__title reveal">Gjej zemrën ❤️</h2>
+        <p class="section__lead reveal">Kliko zemrën që lëviz — sa më shpejt, aq më mirë.</p>
+        <div class="game-area glass reveal" id="gameArea" aria-label="Zona e lojës">
+          <p class="game-area__hint" id="gameHint">Zemra është diku këtu...</p>
+          <button type="button" class="game-heart" id="gameHeart" aria-label="Zemër">❤️</button>
+        </div>
+        <p class="game-message" id="gameMessage" role="status" aria-live="polite"></p>
+        <button type="button" class="btn-secondary" id="gameReset">Loje përsëri</button>
+      </div>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <section class="section gallery-section" id="galeria">
+      <div class="container">
+        <h2 class="section__title reveal">Kujtime në foto</h2>
+        <div class="gallery" id="gallery">
+          <!-- Zëvendëso src me fotot tuaja lokale ose URL -->
+          <button type="button" class="gallery__item reveal" data-src="images/s1.jpg" data-caption="Kujtim 1">
+            <img src="images/s1.jpg" alt="Foto s1" loading="lazy" width="400" height="300" />
+          </button>
+          <button type="button" class="gallery__item reveal" data-src="images/s2.jpg" data-caption="Kujtim 2">
+            <img src="images/s2.jpg" alt="Foto s2" loading="lazy" width="400" height="300" />
+          </button>
+          <button type="button" class="gallery__item reveal" data-src="images/s3.jpg" data-caption="Kujtim 3">
+            <img src="images/s3.jpg" alt="Foto s3" loading="lazy" width="400" height="300" />
+          </button>
+          <button type="button" class="gallery__item reveal" data-src="images/s4.jpg" data-caption="Kujtim 4">
+            <img src="images/s4.jpg" alt="Foto s4" loading="lazy" width="400" height="300" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== QUOTES ========== -->
+    <section class="section quotes-section" id="citate">
+      <div class="container">
+        <h2 class="section__title reveal">Fjalë për ne</h2>
+        <blockquote class="quote reveal">
+          <p>“Dashuria nuk është vetëm të shikosh njëri-tjetrin, por të shikoni së bashku në të njëjtën drejtim.”</p>
+        </blockquote>
+        <blockquote class="quote reveal">
+          <p>“Në syte e tu gjeta shtëpinë që nuk e dija se më mungonte.”</p>
+        </blockquote>
+        <blockquote class="quote reveal">
+          <p>“Çdo ditë me ty është një faqe e re e një përralle që po e shkruajmë bashkë.”</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ========== FINAL CINEMATIC ========== -->
+    <!-- Prapavija: përdor një nga s1–s4 (tani s4); ndërro skedarin nëse do -->
+    <section class="section finale" id="fund">
+      <div
+        class="finale__bg"
+        style="background-image: url('images/s4.jpg');"
+        role="img"
+        aria-label="Foto prapavije për seksionin 50 Shades of Altin"
+      ></div>
+      <div class="finale__veil"></div>
+      <div class="finale__content">
+        <p class="finale__line1 reveal">50 Shades of Altin</p>
+        <p class="finale__line2 reveal">Coming Soon...</p>
+        <p class="finale__whisper reveal">Disa histori mbeten midis nesh.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Me dashuri, për Arbenitën <span aria-hidden="true">❤️</span></p>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal" id="modalGeneric" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__box glass">
+      <button type="button" class="modal__close" data-close-modal aria-label="Mbyll">×</button>
+      <h2 id="modalTitle" class="modal__title"></h2>
+      <div id="modalBody" class="modal__body"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pamje e madhe fotoje" hidden>
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Mbyll">×</button>
+    <figure class="lightbox__inner">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption" class="lightbox__caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
